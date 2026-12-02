@@ -863,7 +863,7 @@ export function createRenderer(canvas) {
       { x: 713, value: `${tally.quests.length}/3`, title: 'PROMISES KEPT' },
     ];
     cards.forEach(card => { round(card.x, 326, 135, 83, 8, '#e8e3cb'); text(card.value, card.x + 67, 356, 32, '#57754e', '700', 'center', true); label(card.title, card.x + 12, 391, '#8c9275', 7.3, 0.65); });
-    label('FROM YOUR GARDEN', 421, 429, '#8e9976', 9, 1);
+    label(tally.sold > 0 ? `FROM YOUR GARDEN · ${tally.sold} SOLD AT MARKET` : 'FROM YOUR GARDEN', 421, 429, '#8e9976', 9, 1);
     const gathered = CROPS.filter(crop => tally.harvests[crop.id] > 0);
     if (!gathered.length) text('Next season, a new beginning.', 640, 476, 16, '#91977d', '400', 'center', true);
     gathered.forEach((crop, index) => {

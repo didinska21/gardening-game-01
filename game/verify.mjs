@@ -228,12 +228,14 @@ async function run() {
         mode: w.mode, day: w.day, occupied: w.plots.filter(p=>p.crop).length,
         stages: w.plots.reduce((a,p)=>{if(p.crop) a[Math.min(3,Math.floor(p.crop.growth / ${JSON.stringify(Object.fromEntries(CROPS.map(crop => [crop.id, crop.days])))}[p.crop.id] * 3 + 1e-7))]++;return a;}, [0,0,0,0]),
         pests: w.pests.length, action: w.gardener.action?.type, score: w.score,
-        stored: Object.values(w.harvest).reduce((a,b)=>a+b,0), steps: w.staged.steps
+        stored: Object.values(w.harvest).reduce((a,b)=>a+b,0), harvest: w.harvest,
+        tallyCount: w.tally?.count, tallyHarvests: w.tally?.harvests, steps: w.staged.steps
       }; })()`);
       assert(state.occupied >= 20); assert(state.score > 0); assert(state.stored > 0);
       if (name === 'tally') {
         assert.equal(state.mode, 'tally'); assert.equal(state.day, 7);
         assert(state.stages[3] >= 12); assert(state.stages.every(count => count > 0)); assert(state.pests > 0);
+        assert.equal(state.tallyCount, state.stored); assert.deepEqual(state.tallyHarvests, state.harvest);
       }
       else { assert(state.pests >= (name === 'pests' ? 3 : 1)); assert.equal(state.action, name === 'pests' ? 'chase' : 'water'); }
       if (name === 'harvest') assert(state.stages.every(count => count > 0));

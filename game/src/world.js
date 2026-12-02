@@ -336,10 +336,11 @@ export function finishDay(world) {
   world.message = `${grew} crops grew overnight${dry ? ` · ${dry} dry crops are waiting for water` : ' · a fresh day, a fresh beginning'}.`;
   sound(world, 'dawn');
   if (world.day === DAYS_PER_SEASON) {
-    const count = Object.values(world.stats.harvests).reduce((a, b) => a + b, 0);
-    const best = [...CROPS].sort((a, b) => (world.stats.harvests[b.id] * b.price) - (world.stats.harvests[a.id] * a.price))[0];
+    const harvests = { ...world.harvest };
+    const count = Object.values(harvests).reduce((a, b) => a + b, 0);
+    const best = [...CROPS].sort((a, b) => (harvests[b.id] * b.price) - (harvests[a.id] * a.price))[0];
     world.tally = {
-      season: world.season, harvests: { ...world.stats.harvests }, count,
+      season: world.season, harvests, count,
       coins: world.stats.coins, sold: world.stats.sold,
       best: count ? best.id : null, quests: [...world.stats.quests], pests: world.stats.pests,
     };
